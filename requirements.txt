@@ -4,5 +4,5 @@ pillow>=10
 numpy>=1.26
 pandas>=2.0
 duckdb>=1.0
-sqlglot>=25
+sqlglot>=30.35.0
 anthropic>=0.40  # ask.py and second_reader.py only
