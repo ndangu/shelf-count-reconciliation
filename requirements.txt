@@ -1,6 +1,6 @@
 opencv-python-headless>=4.9
 pytesseract>=0.3.10
-pillow>=10
+pillow>=13.0.0
 numpy>=1.26
 pandas>=2.0
 duckdb>=1.0
