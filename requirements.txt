@@ -5,4 +5,4 @@ numpy>=1.26
 pandas>=2.0
 duckdb>=1.0
 sqlglot>=25
-anthropic>=0.40  # ask.py and second_reader.py only
+anthropic>=2.14.0  # ask.py and second_reader.py only
