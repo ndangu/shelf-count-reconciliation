@@ -1,0 +1,5 @@
+pytest
+flake8==7.5.0
+flake8-docstrings==1.7.0
+flake8-bugbear==26.11.22
+pep8-naming==0.15.1

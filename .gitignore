@@ -1,0 +1,15 @@
+photos/
+photos_new/
+*.duckdb
+ground_truth*.csv
+extracted*.csv
+audit_report*
+labels_new.csv
+.cache_*
+split_new.csv
+results/report_*
+results/flags_*
+__pycache__/
+.pytest_cache/
+.env
+.venv/

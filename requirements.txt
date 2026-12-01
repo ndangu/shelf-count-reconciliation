@@ -1,0 +1,8 @@
+opencv-python-headless>=4.9
+pytesseract>=0.3.10
+pillow>=10
+numpy>=1.26
+pandas>=2.0
+duckdb>=1.0
+sqlglot>=25
+anthropic>=0.40  # ask.py and second_reader.py only
