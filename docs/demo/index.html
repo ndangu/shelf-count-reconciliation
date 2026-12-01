@@ -1,0 +1,96 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Inventory Audit 05-01</title><style>
+:root {
+  --ink:#1f2328;
+  --muted:#5b636e;
+  --line:#d8dde3;
+  --bg:#fff;
+  --card:#f6f8fa;
+  --hi:#b42318;
+  --md:#b54708;
+  --ok:#2f6f5e;
+  --bar:#3e6fb0;
+  --bar2:#9aa8b8;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --ink:#e6e8eb;
+    --muted:#9aa3ad;
+    --line:#30363d;
+    --bg:#0d1117;
+    --card:#161b22;
+    --bar:#6c9bd8;
+    --bar2:#59636e;
+  }
+}
+body {
+  font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  max-width:960px;
+  margin:24px auto;
+  padding:0 16px;
+}
+h1 { font-size:22px; margin:0 0 4px; }
+h2 {
+  font-size:16px;
+  margin:26px 0 8px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:4px;
+}
+.muted { color:var(--muted); }
+.kpis {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+.kpi {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+}
+.kpi b { display:block; font-size:24px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th,td {
+  text-align:left;
+  padding:5px 6px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+th { color:var(--muted); font-weight:600; }
+.sev-high { color:var(--hi); font-weight:600; }
+.sev-medium { color:var(--md); font-weight:600; }
+.sev-normal { color:var(--ok); }
+svg text { fill:var(--ink); font-size:11px; }
+.note {
+  background:var(--card);
+  border-left:3px solid var(--bar);
+  padding:8px 12px;
+  border-radius:4px;
+}
+@media print {
+  body { margin:0; }
+  h2 { break-after:avoid; }
+}
+</style></head><body>
+<h1>Inventory audit · 05-01</h1>
+<div class='muted'>14 photos · 7 items · flags come from fixed rules over the handheld's own numbers; each one lists the photos behind it.</div>
+<div class='kpis'><div class='kpi'><b>7</b>Items checked</div><div class='kpi'><b>6</b>Items flagged</div><div class='kpi'><b>10</b>Units missing from on hand</div><div class='kpi'><b>6</b>Units backstocked</div><div class='kpi'><b>1</b>Items, audit 90+ days</div></div>
+<div class='note'><b>Summary</b> <span class='muted'>(template)</span><br>6 of 7 items need attention. The system&#x27;s on hand is short by 10 units that are actually on the floor or in back, so ordering and district reports undercount stock. 6 units were backstocked today; for most of those items the system still showed room on the shelf, which points to wrong on-floor counts or capacities. Start with demo granola 16 oz: check whether a u-boat was scanned in before it was pushed. until it is pushed, counts and pull lists for this item are off (extra, unneeded pulls).</div>
+<h2>Top actions</h2>
+<table><thead><tr><th>Item</th><th>Flag</th><th>Severity</th><th>Evidence</th><th>Action</th></tr></thead><tbody><tr><td>demo granola 16 oz</td><td>possible premature scan-in</td><td class="sev-high">high</td><td>delivered today, but at 16:43 the system showed 0 on floor and 0 in back, yet 11 on hand: 11 units aren&#x27;t anywhere</td><td>Check whether a U-boat was scanned in before it was pushed. Until it is pushed, counts and pull lists for this item are off (extra, unneeded pulls)</td></tr><tr><td>demo oat milk 64 oz</td><td>backstocked with room on shelf</td><td class="sev-high">high</td><td>you backstocked 2 (shelf was full), but the system had 0 on floor of 8 fit, room for 8</td><td>Check the shelf: the system&#x27;s on-floor count or capacity is wrong</td></tr><tr><td>demo oat milk 64 oz</td><td>possible premature scan-in</td><td class="sev-high">high</td><td>delivered today, but at 16:49 the system showed 0 on floor and 0 in back, yet 8 on hand: 8 units aren&#x27;t anywhere</td><td>Check whether a U-boat was scanned in before it was pushed. Until it is pushed, counts and pull lists for this item are off (extra, unneeded pulls)</td></tr><tr><td>demo oat milk 64 oz</td><td>system on hand too low</td><td class="sev-high">high</td><td>you set on floor to 8 + 2 in back = 10, but the system says 8 on hand</td><td>Adjust on hand (audit the item) so ordering and district numbers see the real stock</td></tr><tr><td>demo sparkling water 12 pk</td><td>backstocked with room on shelf</td><td class="sev-high">high</td><td>you backstocked 4 (shelf was full), but the system had 9 on floor of 16 fit, room for 7</td><td>Check the shelf: the system&#x27;s on-floor count or capacity is wrong</td></tr><tr><td>demo almond butter 12 oz</td><td>in back exceeds on hand</td><td class="sev-high">high</td><td>9 in back &gt; 6 on hand at 21:05</td><td>Recount: this can&#x27;t be true</td></tr><tr><td>demo almond butter 12 oz</td><td>system on hand too low</td><td class="sev-high">high</td><td>0 on floor + 9 in back = 9, but the system says 6 on hand</td><td>Adjust on hand (audit the item) so ordering and district numbers see the real stock</td></tr><tr><td>demo cold brew 32 oz</td><td>system on hand too low</td><td class="sev-high">high</td><td>you counted 20 + 3 in back = 23, but the system says 18 on hand</td><td>Adjust on hand (audit the item) so ordering and district numbers see the real stock</td></tr><tr><td>demo oat milk 64 oz</td><td>capacity was wrong</td><td class="sev-medium">medium</td><td>fit changed 7 -&gt; 8 the same day</td><td>Confirm 8 against the planogram so it sticks</td></tr><tr><td>demo almond butter 12 oz</td><td>excess backstock</td><td class="sev-medium">medium</td><td>9 in back is a full shelf or more (8 fit)</td><td>Review the order quantity / capacity for this item</td></tr></tbody></table>
+<h2>Backstock log</h2>
+<table><thead><tr><th>Item</th><th>Units</th><th>In back</th><th>Between</th></tr></thead><tbody><tr><td>demo oat milk 64 oz</td><td>2</td><td>0 → 2</td><td>16:49 → 21:00</td></tr><tr><td>demo sparkling water 12 pk</td><td>4</td><td>0 → 4</td><td>16:29 → 20:56</td></tr></tbody></table>
+<h2>Your corrections</h2>
+<table><thead><tr><th>Item</th><th>Changed</th><th>Before</th><th>After</th><th>Time</th><th>Photo</th></tr></thead><tbody><tr><td>demo oat milk 64 oz</td><td>capacity</td><td>7</td><td>8</td><td>21:00</td><td>demo_02.jpg</td></tr><tr><td>demo oat milk 64 oz</td><td>on floor</td><td>0</td><td>8</td><td>21:00</td><td>demo_01.jpg</td></tr></tbody></table>
+<h2>Charts</h2>
+<h3 style='font-size:14px;margin:14px 0 2px'>Units the system is missing (floor + back − on hand)</h3><svg viewBox="0 0 900 100" width="100%" role="img" aria-label="Units the system is missing (floor + back − on hand)"><rect x="210" y="4" width="10" height="10" fill="var(--bar)"/><text x="224" y="13">units</text><text x="202" y="40" text-anchor="end">demo cold brew 32 oz</text><rect x="210" y="26" width="630.0" height="14" fill="var(--bar)" rx="2"/><text x="844.0" y="39">5</text><text x="202" y="62" text-anchor="end">demo almond butter 12 oz</text><rect x="210" y="48" width="378.0" height="14" fill="var(--bar)" rx="2"/><text x="592.0" y="61">3</text><text x="202" y="84" text-anchor="end">demo oat milk 64 oz</text><rect x="210" y="70" width="252.0" height="14" fill="var(--bar)" rx="2"/><text x="466.0" y="83">2</text></svg>
+<h3 style='font-size:14px;margin:14px 0 2px'>Backstocked vs. room the system thought was on the shelf</h3><svg viewBox="0 0 900 86" width="100%" role="img" aria-label="Backstocked vs. room the system thought was on the shelf"><rect x="210" y="4" width="10" height="10" fill="var(--bar)"/><text x="224" y="13">backstocked</text><rect x="470" y="4" width="10" height="10" fill="var(--bar2)"/><text x="484" y="13">system room (fit − on floor)</text><text x="202" y="35" text-anchor="end">demo sparkling water 12 pk</text><rect x="210" y="26" width="315.0" height="9" fill="var(--bar)" rx="2"/><text x="529.0" y="34">4</text><rect x="210" y="35" width="551.2" height="9" fill="var(--bar2)" rx="2"/><text x="765.2" y="43">7</text><text x="202" y="61" text-anchor="end">demo oat milk 64 oz</text><rect x="210" y="52" width="157.5" height="9" fill="var(--bar)" rx="2"/><text x="371.5" y="60">2</text><rect x="210" y="61" width="630.0" height="9" fill="var(--bar2)" rx="2"/><text x="844.0" y="69">8</text></svg>
+<h3 style='font-size:14px;margin:14px 0 2px'>Days since last audit</h3><svg viewBox="0 0 900 100" width="100%" role="img" aria-label="Days since last audit"><rect x="210" y="4" width="10" height="10" fill="var(--bar)"/><text x="224" y="13">days</text><text x="202" y="40" text-anchor="end">demo granola 16 oz</text><rect x="210" y="26" width="630.0" height="14" fill="var(--bar)" rx="2"/><text x="844.0" y="39">148</text><text x="202" y="62" text-anchor="end">demo rice crackers 4 oz</text><rect x="210" y="48" width="191.6" height="14" fill="var(--bar)" rx="2"/><text x="405.6" y="61">45</text><text x="202" y="84" text-anchor="end">demo oat milk 64 oz</text><rect x="210" y="70" width="51.1" height="14" fill="var(--bar)" rx="2"/><text x="265.1" y="83">12</text></svg>
+<h2>Every flag</h2>
+<table><thead><tr><th>Item</th><th>DPCI</th><th>Flag</th><th>Severity</th><th>Units</th><th>Evidence</th><th>Photos</th></tr></thead><tbody><tr><td>demo granola 16 oz</td><td>000-00-0006</td><td>possible premature scan-in</td><td class="sev-high">high</td><td>11</td><td>delivered today, but at 16:43 the system showed 0 on floor and 0 in back, yet 11 on hand: 11 units aren&#x27;t anywhere</td><td>demo_12.jpg demo_13.jpg</td></tr><tr><td>demo granola 16 oz</td><td>000-00-0006</td><td>stale count</td><td class="sev-high">high</td><td></td><td>last audit 148 days ago</td><td>demo_12.jpg demo_13.jpg</td></tr><tr><td>demo oat milk 64 oz</td><td>000-00-0001</td><td>backstocked with room on shelf</td><td class="sev-high">high</td><td>2</td><td>you backstocked 2 (shelf was full), but the system had 0 on floor of 8 fit, room for 8</td><td>demo_04.jpg demo_03.jpg demo_02.jpg demo_01.jpg demo_05.jpg</td></tr><tr><td>demo oat milk 64 oz</td><td>000-00-0001</td><td>possible premature scan-in</td><td class="sev-high">high</td><td>8</td><td>delivered today, but at 16:49 the system showed 0 on floor and 0 in back, yet 8 on hand: 8 units aren&#x27;t anywhere</td><td>demo_04.jpg demo_03.jpg demo_02.jpg demo_01.jpg demo_05.jpg</td></tr><tr><td>demo oat milk 64 oz</td><td>000-00-0001</td><td>system on hand too low</td><td class="sev-high">high</td><td>2</td><td>you set on floor to 8 + 2 in back = 10, but the system says 8 on hand</td><td>demo_04.jpg demo_03.jpg demo_02.jpg demo_01.jpg demo_05.jpg</td></tr><tr><td>demo sparkling water 12 pk</td><td>000-00-0003</td><td>backstocked with room on shelf</td><td class="sev-high">high</td><td>4</td><td>you backstocked 4 (shelf was full), but the system had 9 on floor of 16 fit, room for 7</td><td>demo_08.jpg demo_09.jpg</td></tr><tr><td>demo almond butter 12 oz</td><td>000-00-0005</td><td>in back exceeds on hand</td><td class="sev-high">high</td><td></td><td>9 in back &gt; 6 on hand at 21:05</td><td>demo_11.jpg</td></tr><tr><td>demo almond butter 12 oz</td><td>000-00-0005</td><td>system on hand too low</td><td class="sev-high">high</td><td>3</td><td>0 on floor + 9 in back = 9, but the system says 6 on hand</td><td>demo_11.jpg</td></tr><tr><td>demo cold brew 32 oz</td><td>000-00-0002</td><td>system on hand too low</td><td class="sev-high">high</td><td>5</td><td>you counted 20 + 3 in back = 23, but the system says 18 on hand</td><td>demo_07.jpg demo_06.jpg</td></tr><tr><td>demo rice crackers 4 oz</td><td>000-00-0007</td><td>stale count</td><td class="sev-medium">medium</td><td></td><td>last audit 45 days ago</td><td>demo_14.jpg</td></tr><tr><td>demo oat milk 64 oz</td><td>000-00-0001</td><td>capacity was wrong</td><td class="sev-medium">medium</td><td></td><td>fit changed 7 -&gt; 8 the same day</td><td>demo_04.jpg demo_03.jpg demo_02.jpg demo_01.jpg demo_05.jpg</td></tr><tr><td>demo almond butter 12 oz</td><td>000-00-0005</td><td>excess backstock</td><td class="sev-medium">medium</td><td>9</td><td>9 in back is a full shelf or more (8 fit)</td><td>demo_11.jpg</td></tr><tr><td>demo cold brew 32 oz</td><td>000-00-0002</td><td>more fits than capacity</td><td class="sev-medium">medium</td><td>20</td><td>you counted 20, but capacity is 14</td><td>demo_07.jpg demo_06.jpg</td></tr><tr><td>demo almond butter 12 oz</td><td>000-00-0005</td><td>fill</td><td class="sev-normal">normal</td><td>8</td><td>0 of 8 on floor, 9 in back</td><td>demo_11.jpg</td></tr><tr><td>demo greek yogurt 32 oz</td><td>000-00-0004</td><td>fill</td><td class="sev-normal">normal</td><td>6</td><td>4 of 10 on floor, 8 in back</td><td>demo_10.jpg</td></tr></tbody></table>
+<h2>Data quality</h2><ul>
+<li>Rows in this report: 14 (repeats and non-item screens excluded).</li>
+<li>DPCI reading, test photos: 24/28 correct, 4 left for review, 0 wrong</li><li>DPCI reading, dev photos: 25/28 correct, 3 left for review, 0 wrong</li>
+</ul><p class='muted'>Rules: see flags.py. Severity order: high, medium, normal; within a severity, items with the oldest audit come first.</p></body></html>
