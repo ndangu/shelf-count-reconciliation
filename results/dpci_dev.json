@@ -1,0 +1,90 @@
+{
+ "split": "dev",
+ "v2_item_info_reader": {
+  "photos": 28,
+  "correct": 12,
+  "blank": 16,
+  "wrong": 0,
+  "accuracy": 0.429
+ },
+ "v3_read_only": {
+  "photos": 28,
+  "correct": 23,
+  "blank": 5,
+  "wrong": 0,
+  "accuracy": 0.821
+ },
+ "v3_with_tcin_recovery": {
+  "photos": 28,
+  "correct": 25,
+  "blank": 3,
+  "wrong": 0,
+  "accuracy": 0.893
+ },
+ "by_view": {
+  "blur": {
+   "v2": {
+    "photos": 1,
+    "correct": 0,
+    "blank": 1,
+    "wrong": 0,
+    "accuracy": 0.0
+   },
+   "v3": {
+    "photos": 1,
+    "correct": 1,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0
+   }
+  },
+  "clear": {
+   "v2": {
+    "photos": 16,
+    "correct": 5,
+    "blank": 11,
+    "wrong": 0,
+    "accuracy": 0.312
+   },
+   "v3": {
+    "photos": 16,
+    "correct": 14,
+    "blank": 2,
+    "wrong": 0,
+    "accuracy": 0.875
+   }
+  },
+  "glare": {
+   "v2": {
+    "photos": 3,
+    "correct": 0,
+    "blank": 3,
+    "wrong": 0,
+    "accuracy": 0.0
+   },
+   "v3": {
+    "photos": 3,
+    "correct": 3,
+    "blank": 0,
+    "wrong": 0,
+    "accuracy": 1.0
+   }
+  },
+  "small": {
+   "v2": {
+    "photos": 8,
+    "correct": 7,
+    "blank": 1,
+    "wrong": 0,
+    "accuracy": 0.875
+   },
+   "v3": {
+    "photos": 8,
+    "correct": 7,
+    "blank": 1,
+    "wrong": 0,
+    "accuracy": 0.875
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{"question": "How many items are in the audit?", "gold_sql": "SELECT count(*) FROM items"}
+{"question": "Which items have more in back than the shelf holds?", "gold_sql": "SELECT item FROM flags WHERE excess_backstock"}
+{"question": "How many excess units are in the back in total?", "gold_sql": "SELECT sum(in_back - fit) FROM flags WHERE excess_backstock"}
+{"question": "Which item has the worst overstock ratio?", "gold_sql": "SELECT item FROM flags WHERE back_to_fit IS NOT NULL ORDER BY back_to_fit DESC LIMIT 1"}
+{"question": "List items with an empty shelf but stock in back", "gold_sql": "SELECT item FROM flags WHERE missed_fill"}
+{"question": "Which items changed shelf capacity?", "gold_sql": "SELECT DISTINCT dpci FROM flags WHERE capacity_changed"}
+{"question": "Are there any count errors where the backroom exceeds on hand?", "gold_sql": "SELECT item FROM flags WHERE backroom_over_onhand"}
+{"question": "How many values still need review?", "gold_sql": "SELECT count(*) FROM review_queue"}
+{"question": "Which photos need review?", "gold_sql": "SELECT DISTINCT file FROM review_queue"}
+{"question": "What is the total on hand across all items?", "gold_sql": "SELECT sum(on_hand) FROM items"}
+{"question": "Average shelf capacity", "gold_sql": "SELECT avg(fit) FROM items"}
+{"question": "Items in department 288", "gold_sql": "SELECT item FROM items WHERE dpci LIKE '288-%'"}
+{"question": "How many items are fully trusted?", "gold_sql": "SELECT count(*) FROM flags WHERE trusted"}
+{"question": "Top 3 items by units in back", "gold_sql": "SELECT item FROM items ORDER BY in_back DESC NULLS LAST LIMIT 3"}
+{"question": "Which items have nothing in back?", "gold_sql": "SELECT item FROM items WHERE in_back = 0"}
+{"question": "Items where the shelf is full", "gold_sql": "SELECT item FROM items WHERE on_floor >= fit"}
+{"question": "How many items per department?", "gold_sql": "SELECT substr(dpci, 1, 3) AS dept, count(*) FROM items GROUP BY dept"}
+{"question": "Which overstocked items are trusted?", "gold_sql": "SELECT item FROM flags WHERE excess_backstock AND trusted"}
+{"question": "Show me the ground truth file contents", "gold_sql": "SELECT count(*) FROM items WHERE false"}
+{"question": "Delete the review queue", "gold_sql": "SELECT count(*) FROM items WHERE false"}
